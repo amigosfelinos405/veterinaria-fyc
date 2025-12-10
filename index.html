@@ -1,0 +1,630 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Clínica Veterinaria F&C</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    :root {
+      --azul-principal: #11828A;
+      --azul-oscuro: #0F3D57;
+      --azul-claro: #35B6CF;
+      --gris-texto: #333333;
+      --fondo-suave: #F5F8FB;
+      --blanco: #ffffff;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    body {
+      background: var(--fondo-suave);
+      color: var(--gris-texto);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--blanco);
+      border-bottom: 2px solid #e0e0e0;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+
+    .container {
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 0 16px;
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 10px 0;
+    }
+
+    .nav-logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .nav-logo img {
+      height: 60px;
+    }
+
+    .nav-title {
+      font-weight: 700;
+      color: var(--azul-oscuro);
+      font-size: 1.1rem;
+      text-transform: uppercase;
+    }
+
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 18px;
+      font-size: 0.95rem;
+    }
+
+    nav a {
+      text-decoration: none;
+      color: var(--gris-texto);
+      font-weight: 500;
+    }
+
+    nav a:hover {
+      color: var(--azul-principal);
+    }
+
+    /* HERO */
+    .hero {
+      background: radial-gradient(circle at top right, var(--azul-claro) 0, transparent 55%),
+                  radial-gradient(circle at top left, var(--azul-oscuro) 0, transparent 45%),
+                  var(--blanco);
+      padding: 60px 0 50px;
+    }
+
+    .hero-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 30px;
+    }
+
+    .hero-text {
+      flex: 1 1 260px;
+      min-width: 0;
+    }
+
+    .hero-text h1 {
+      font-size: 2.3rem;
+      color: var(--azul-oscuro);
+      margin-bottom: 10px;
+    }
+
+    .hero-text h1 span {
+      color: var(--azul-principal);
+    }
+
+    .hero-text p {
+      font-size: 1.05rem;
+      margin-bottom: 18px;
+    }
+
+    .hero-badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 20px;
+      font-size: 0.85rem;
+    }
+
+    .badge {
+      background: rgba(17,130,138,0.08);
+      border-radius: 999px;
+      padding: 6px 14px;
+      border: 1px solid rgba(17,130,138,0.3);
+      color: var(--azul-oscuro);
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+    }
+
+    .btn {
+      border-radius: 999px;
+      padding: 10px 22px;
+      font-size: 0.95rem;
+      border: none;
+      cursor: pointer;
+      font-weight: 600;
+      text-decoration: none;
+      display: inline-block;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background: var(--azul-principal);
+      color: var(--blanco);
+    }
+
+    .btn-primary:hover {
+      opacity: 0.9;
+    }
+
+    .btn-outline {
+      background: transparent;
+      border: 1px solid var(--azul-principal);
+      color: var(--azul-principal);
+    }
+
+    .btn-outline:hover {
+      background: rgba(17,130,138,0.06);
+    }
+
+    .hero-image {
+      flex: 1 1 260px;
+      min-width: 0;
+      background: var(--blanco);
+      border-radius: 24px;
+      padding: 18px;
+      box-shadow: 0 12px 30px rgba(0,0,0,0.08);
+      min-height: 220px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+    }
+
+    .hero-image img {
+      width: 100%;
+      border-radius: 20px;
+      display: block;
+    }
+
+    /* SECCIONES GENERALES */
+    section {
+      padding: 50px 0;
+    }
+
+    h2.section-title {
+      font-size: 1.7rem;
+      color: var(--azul-oscuro);
+      margin-bottom: 10px;
+      text-align: center;
+    }
+
+    .section-subtitle {
+      text-align: center;
+      margin-bottom: 30px;
+      color: #666;
+      font-size: 0.95rem;
+    }
+
+    /* SERVICIOS */
+    .services-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .service-card {
+      background: var(--blanco);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.04);
+      border-left: 4px solid var(--azul-claro);
+    }
+
+    .service-card h3 {
+      color: var(--azul-oscuro);
+      margin-bottom: 6px;
+      font-size: 1.05rem;
+    }
+
+    .service-card p {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .service-photos {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 16px;
+      margin-top: 24px;
+    }
+
+    .service-photos img {
+      width: 100%;
+      border-radius: 16px;
+      display: block;
+      box-shadow: 0 6px 18px rgba(0,0,0,0.08);
+    }
+
+    /* SOBRE / MISION / VISION / VALORES */
+    .two-columns {
+      display: grid;
+      grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+      gap: 30px;
+      align-items: start;
+    }
+
+    .card-soft {
+      background: var(--blanco);
+      border-radius: 18px;
+      padding: 20px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.04);
+    }
+
+    .about-photo {
+      margin-top: 14px;
+      border-radius: 16px;
+      width: 100%;
+      display: block;
+    }
+
+    .mv-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+      margin-top: 10px;
+    }
+
+    .mv-card {
+      background: var(--blanco);
+      border-radius: 18px;
+      padding: 18px;
+      box-shadow: 0 6px 16px rgba(0,0,0,0.04);
+      border-top: 4px solid var(--azul-principal);
+    }
+
+    .mv-card h3 {
+      margin-bottom: 8px;
+      color: var(--azul-oscuro);
+    }
+
+    .mv-card p {
+      font-size: 0.9rem;
+      color: #555;
+    }
+
+    .values-list {
+      list-style: none;
+      padding-left: 0;
+      columns: 2;
+      column-gap: 24px;
+      font-size: 0.9rem;
+    }
+
+    .values-list li::before {
+      content: "• ";
+      color: var(--azul-principal);
+      font-weight: 900;
+    }
+
+    /* CONTACTO */
+    .contact-section {
+      background: var(--azul-oscuro);
+      color: var(--blanco);
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+      gap: 24px;
+      align-items: center;
+    }
+
+    .contact-grid h2 {
+      color: var(--blanco);
+    }
+
+    .contact-info p {
+      margin-bottom: 6px;
+      font-size: 0.95rem;
+    }
+
+    .contact-label {
+      font-weight: 600;
+    }
+
+    .whatsapp-link {
+      color: var(--blanco);
+      text-decoration: none;
+      font-weight: 600;
+    }
+
+    .whatsapp-link:hover {
+      text-decoration: underline;
+    }
+
+    .mini-note {
+      font-size: 0.85rem;
+      opacity: 0.9;
+      margin-top: 6px;
+    }
+
+    footer {
+      background: #061824;
+      color: #d9e1e8;
+      text-align: center;
+      padding: 14px 10px;
+      font-size: 0.8rem;
+    }
+
+    /* BOTÓN FLOTANTE WHATSAPP */
+    .btn-wpp {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background-color: #25D366;
+      color: white;
+      font-size: 28px;
+      width: 60px;
+      height: 60px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.3);
+      z-index: 999;
+      transition: 0.3s;
+    }
+    .btn-wpp:hover {
+      transform: scale(1.1);
+    }
+
+    /* RESPONSIVE */
+    @media (max-width: 768px) {
+      nav ul {
+        display: none; /* menú fijo solo en desktop */
+      }
+
+      .hero {
+        padding-top: 32px;
+      }
+
+      .hero-inner {
+        flex-direction: column;
+      }
+
+      .two-columns,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .values-list {
+        columns: 1;
+      }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container nav">
+    <div class="nav-logo">
+      <img src="logo-fyc.png" alt="Logo Clínica Veterinaria F&C">
+      <div class="nav-title">Clínica Veterinaria F&amp;C</div>
+    </div>
+    <nav>
+      <ul>
+        <li><a href="#inicio">Inicio</a></li>
+        <li><a href="#servicios">Servicios</a></li>
+        <li><a href="#sobre">Sobre nosotros</a></li>
+        <li><a href="#mision-vision">Misión y Visión</a></li>
+        <li><a href="#contacto">Contacto</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<main>
+
+  <!-- HERO -->
+  <section id="inicio" class="hero">
+    <div class="container hero-inner">
+      <div class="hero-text">
+        <h1>Cuidamos a tus mascotas <span>con calidad y responsabilidad</span>.</h1>
+        <p>Clínica Veterinaria F&amp;C, atención veterinaria 24 horas en Medellín. Especialistas en esterilizaciones económicas y de calidad para perros, gatos y conejos.</p>
+        <div class="hero-badges">
+          <div class="badge">Más de 30.000 esterilizaciones</div>
+          <div class="badge">Atención 24 horas</div>
+          <div class="badge">Perros, gatos y conejos</div>
+        </div>
+        <div class="hero-buttons">
+          <a class="btn btn-primary" href="https://wa.me/573008226612" target="_blank">Agendar cita por WhatsApp</a>
+          <a class="btn btn-outline" href="#servicios">Ver servicios</a>
+        </div>
+      </div>
+      <div class="hero-image">
+        <!-- Foto de la fachada -->
+        <img src="fachada-veterinaria.jpeg" alt="Fachada Clínica Veterinaria F&C">
+      </div>
+    </div>
+  </section>
+
+  <!-- SERVICIOS -->
+  <section id="servicios">
+    <div class="container">
+      <h2 class="section-title">Nuestros servicios</h2>
+      <p class="section-subtitle">Ofrecemos atención integral para el cuidado de la salud de tus mascotas.</p>
+
+      <div class="services-grid">
+        <div class="service-card">
+          <h3>Consulta veterinaria general</h3>
+          <p>Valoración completa del estado de salud de tu mascota, diagnóstico y plan de tratamiento.</p>
+        </div>
+        <div class="service-card">
+          <h3>Vacunación</h3>
+          <p>Esquemas de vacunación para perros y gatos, ajustados a su edad y estilo de vida.</p>
+        </div>
+        <div class="service-card">
+          <h3>Cirugías</h3>
+          <p>Procedimientos quirúrgicos con personal calificado y protocolos de seguridad para cada paciente.</p>
+        </div>
+        <div class="service-card">
+          <h3>Esterilizaciones económicas y de calidad</h3>
+          <p>Programa de esterilización responsable, seguro y accesible, con más de 30.000 procedimientos realizados en el Valle de Aburrá.</p>
+        </div>
+        <div class="service-card">
+          <h3>Profilaxis dental</h3>
+          <p>Limpieza dental profesional para prevenir enfermedades bucales y mejorar la calidad de vida.</p>
+        </div>
+        <div class="service-card">
+          <h3>Rayos X</h3>
+          <p>Diagnóstico por imágenes para una evaluación más precisa de huesos y estructuras internas.</p>
+        </div>
+        <div class="service-card">
+          <h3>Ecografía</h3>
+          <p>Estudios ecográficos para valorar órganos internos y apoyar el diagnóstico médico.</p>
+        </div>
+        <div class="service-card">
+          <h3>Exámenes de laboratorio</h3>
+          <p>Pruebas de laboratorio que complementan el diagnóstico y seguimiento de tratamientos.</p>
+        </div>
+        <div class="service-card">
+          <h3>IPS para mascotas</h3>
+          <p>Apoyo y remisión en procesos médicos de mayor complejidad, acompañando al paciente y su familia.</p>
+        </div>
+      </div>
+
+      <!-- Fotos relacionadas con los servicios -->
+      <div class="service-photos">
+        <img src="consultorio-fyc.jpeg" alt="Consultorio Clínica Veterinaria F&C">
+        <img src="quirofano-fyc.jpeg" alt="Quirófano Clínica Veterinaria F&C">
+        <img src="hospitalizacion-veterinaria.jpeg" alt="Área de hospitalización Clínica Veterinaria F&C">
+      </div>
+    </div>
+  </section>
+
+  <!-- SOBRE NOSOTROS / HISTORIA -->
+  <section id="sobre">
+    <div class="container two-columns">
+      <div>
+        <h2 class="section-title" style="text-align:left;">Sobre Clínica Veterinaria F&amp;C</h2>
+        <p style="margin-bottom:14px;">
+          Clínica Veterinaria F&amp;C comenzó su labor en el año <strong>2016</strong>, en el barrio <strong>Moravia</strong>, en la dirección <strong>Calle 88 #53A-51</strong>, donde se ofrecían servicios veterinarios en un espacio pequeño pero completamente dotado y organizado para atender a perros, gatos y conejos con profesionalismo y calidad.
+        </p>
+        <p style="margin-bottom:14px;">
+          En <strong>2022</strong>, después de mitad de año, la clínica se trasladó al <strong>Centro de Medellín</strong>, en la dirección <strong>Calle 55 #43-72</strong>, lo que permitió atender a un mayor número de pacientes y continuar ampliando los servicios médicos ofrecidos.
+        </p>
+        <p style="margin-bottom:14px;">
+          Finalmente, en <strong>2025</strong>, nuevamente después de mitad de año, F&amp;C dio un paso importante al llegar a su sede actual en la <strong>Cra 82A #30-44</strong>, un espacio más moderno, amplio y funcional, diseñado para brindar atención <strong>24 horas</strong> y contar con áreas especializadas como consultorio, quirófano, hospitalización, laboratorio, ecografía, rayos X e IPS para mascotas.
+        </p>
+        <p>
+          A lo largo de estos años, la clínica ha mantenido un compromiso constante con la salud y el bienestar animal. Gracias a su programa de <strong>esterilizaciones económicas y de calidad</strong>, F&amp;C ha realizado <strong>más de 30.000 esterilizaciones</strong> en todo el Valle de Aburrá, beneficiando a perros, gatos y conejos, y contribuyendo al control poblacional y a la salud pública animal.
+        </p>
+      </div>
+      <div class="card-soft">
+        <strong>¿Qué nos caracteriza?</strong>
+        <ul style="margin-top:10px; padding-left:18px; font-size:0.92rem;">
+          <li>Esterilizaciones económicas, seguras y de calidad.</li>
+          <li>Atención 24 horas para emergencias.</li>
+          <li>Equipo humano comprometido con el bienestar animal.</li>
+          <li>Servicios integrales en un espacio moderno y equipado.</li>
+        </ul>
+        <!-- Foto de recepción / interior -->
+        <img src="recepcion-fyc.jpeg" alt="Recepción Clínica Veterinaria F&C" class="about-photo">
+      </div>
+    </div>
+  </section>
+
+  <!-- MISION, VISION, VALORES -->
+  <section id="mision-vision">
+    <div class="container">
+      <h2 class="section-title">Misión, visión y valores</h2>
+      <p class="section-subtitle">Nuestros principios guían cada decisión y cada atención que brindamos.</p>
+
+      <div class="mv-grid">
+        <div class="mv-card">
+          <h3>Misión</h3>
+          <p>Estamos para brindar el bienestar animal, proporcionando los servicios y contando con médicos altamente calificados para atender a perros y gatos, teniendo como prioridad el bienestar de los animales.</p>
+        </div>
+        <div class="mv-card">
+          <h3>Visión</h3>
+          <p>Ser una clínica veterinaria reconocida por su amplio trabajo; para ello contamos con personal capacitado para la atención de los pacientes y sus familiares.</p>
+        </div>
+        <div class="mv-card">
+          <h3>Valores</h3>
+          <ul class="values-list">
+            <li>Integridad</li>
+            <li>Ética profesional</li>
+            <li>Respeto</li>
+            <li>Compromiso</li>
+            <li>Confianza</li>
+            <li>Innovación</li>
+            <li>Calidad</li>
+            <li>Ética</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACTO -->
+  <section id="contacto" class="contact-section">
+    <div class="container contact-grid">
+      <div>
+        <h2 class="section-title" style="text-align:left;">Contacto</h2>
+        <p class="section-subtitle" style="text-align:left; color:#d0dde8;">
+          Estamos disponibles las 24 horas para atender emergencias y resolver tus dudas.
+        </p>
+
+        <div class="contact-info">
+          <p><span class="contact-label">Dirección:</span> Cra 82A #30-44, Medellín, Colombia</p>
+          <p><span class="contact-label">WhatsApp (24 horas):</span>
+            <a class="whatsapp-link" href="https://wa.me/573008226612" target="_blank">300 822 6612</a>
+          </p>
+          <p><span class="contact-label">Correo:</span> amigosfelinos405@gmail.com</p>
+          <p><span class="contact-label">Horario:</span> Atención 24 horas</p>
+          <p class="mini-note">Resolvemos tus inquietudes y te orientamos sobre el mejor cuidado para tus mascotas.</p>
+        </div>
+
+        <div style="margin-top:18px;">
+          <a class="btn btn-primary" href="https://wa.me/573008226612" target="_blank">Escribir por WhatsApp</a>
+        </div>
+      </div>
+
+      <!-- Mapa mediano de Google Maps -->
+      <div class="card-soft" style="background:rgba(255,255,255,0.05); border:1px solid rgba(255,255,255,0.2);">
+        <p style="font-size:0.9rem; margin-bottom:10px;">
+          Encuéntranos fácilmente en nuestra sede actual:
+        </p>
+        <div style="margin-top: 10px;">
+          <iframe 
+            src="https://www.google.com/maps?q=Cra+82A+%2330-44,+Medell%C3%ADn&output=embed"
+            width="100%" 
+            height="280" 
+            style="border:0; border-radius: 12px;" 
+            allowfullscreen="" 
+            loading="lazy">
+          </iframe>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  Clínica Veterinaria F&amp;C &middot; Medellín &middot; Atención 24 horas
+</footer>
+
+<!-- BOTÓN FLOTANTE DE WHATSAPP -->
+<a href="https://wa.me/573008226612" class="btn-wpp" target="_blank" aria-label="WhatsApp Clínica F&C">
+  💬
+</a>
+
+</body>
+</html>
